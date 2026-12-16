@@ -1,13 +1,13 @@
 {
   "name": "moi-metadata",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "native": {
     "abi": 2,
     "provides": {
       "moi.metadata": 1
     },
     "sdk": {
-      "min": "0.46.0",
+      "min": "0.54.0",
       "before": "1.0.0"
     },
     "targets": {
@@ -21,6 +21,26 @@
           "ole32",
           "propsys",
           "gdi32"
+        ]
+      },
+      "macos-arm64": {
+        "sources": [
+          "macos/metadata-macos.m"
+        ],
+        "frameworks": [
+          "AVFoundation",
+          "CoreMedia",
+          "ImageIO"
+        ]
+      },
+      "macos-x64": {
+        "sources": [
+          "macos/metadata-macos.m"
+        ],
+        "frameworks": [
+          "AVFoundation",
+          "CoreMedia",
+          "ImageIO"
         ]
       },
       "linux-x64": {
