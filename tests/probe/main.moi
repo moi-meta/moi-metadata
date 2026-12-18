@@ -1,0 +1,20 @@
+(import
+  moi
+  (open moi/test)
+  moi-metadata:metadata)
+
+(test "Local names and invalid metadata requests"
+  (expect (metadata/display-name "album/track.flac") => "track.flac")
+  (expect-raises error? (metadata/media-tags ""))
+  (expect-raises error? (metadata/directory-entries "music" 'invalid))
+  (expect-raises error? (metadata/cover-rgba "track.flac" 0))
+  (expect-raises error? (metadata/cover-rgba "track.flac" 1025)))
+
+(moi/log-line "PASS package probe")
+
+(defevent update [model event]
+  (on (tap x y)
+    => (+ 1 model))
+  (else => model))
+
+(moi/run 0 update (fn [model] (moi/clear #x202629)))
