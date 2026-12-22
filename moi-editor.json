@@ -1,31 +1,79 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-metadata": {
       "display-name": {
         "summary": "Read the last path component or ask the Android document provider for a display name.",
         "returns": "A string, or `#f` if unavailable.",
-        "example": "(@ path)"
+        "example": "(@ path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          }
+        },
+        "since": "0.1.0"
       },
       "cover-art": {
         "summary": "Decode embedded artwork into a square bitmap. The side length must be 1 to 1024 pixels.",
         "returns": "A canvas bitmap, or `#f` if no artwork could be read.",
-        "example": "(@ path 256)"
+        "example": "(@ path 256)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          },
+          "side": {
+            "type": "integer",
+            "description": "Square edge in pixels from 1 to 1024."
+          }
+        },
+        "since": "0.1.0"
       },
       "directory-entries": {
         "summary": "List one folder level. Pass `'versioned` to include a change token for incremental indexing. Run expensive scans on a worker.",
         "returns": "A list of `(directory? path name)` rows, or `#f` on failure. Versioned rows add a string or `#f`.",
-        "example": "(@ folder 'versioned)"
+        "example": "(@ folder 'versioned)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          },
+          "mode": {
+            "type": "symbol",
+            "description": "Use versioned to include change tokens.",
+            "default": "unversioned"
+          }
+        },
+        "since": "0.1.0"
       },
       "media-tags": {
         "summary": "Read the title, artist, album and duration from a file or content URI.",
         "returns": "A `(title artist album seconds)` list, or `#f`. Unknown duration is zero.",
-        "example": "(@ path)"
+        "example": "(@ path)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          }
+        },
+        "since": "0.1.0"
       },
       "cover-rgba": {
         "summary": "Decode embedded cover art to raw square RGBA pixels. The integer side length must be 1 to 1024.",
         "returns": "A bytevector with four bytes per pixel, or `#f` if unavailable.",
-        "example": "(@ path 120)"
+        "example": "(@ path 120)",
+        "parameters": {
+          "path": {
+            "type": "string",
+            "description": "File path or provider URI."
+          },
+          "side": {
+            "type": "integer",
+            "description": "Square edge in pixels from 1 to 1024."
+          }
+        },
+        "since": "0.1.0"
       }
     }
   }
